@@ -1,0 +1,39 @@
+{
+  "name": "attacktrail",
+  "version": "0.1.0",
+  "description": "Chrome extension that turns security write-ups into an interactive attack path and table of contents.",
+  "scripts": {
+    "postinstall": "node build.mjs --icons-only",
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "typecheck": "node build.mjs --icons-only && tsc -p .",
+    "test": "npm run test:unit && npm run test:host",
+    "test:unit": "node build.mjs --icons-only && node scripts/test-unit.mjs",
+    "test:host": "node --test test/host/host.test.mjs",
+    "test:e2e": "npm run build && node test/e2e.mjs",
+    "test:claude-code": "npm run build && node test/e2e-claude-code.mjs haiku",
+    "verify": "npm run typecheck && npm test && npm run test:e2e && node build.mjs --zip && node scripts/verify-release.mjs",
+    "package": "npm run verify",
+    "check:models": "node scripts/check-models.mjs",
+    "store-assets": "npm run test:e2e && node scripts/store-assets.mjs",
+    "check:live": "node scripts/live-provider-check.mjs",
+    "test:gesture": "npm run build && xvfb-run -a -s \"-screen 0 1400x900x24\" node test/e2e-real-gesture.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/titillium-web": "^5.3.0",
+    "@phosphor-icons/core": "^2.1.1",
+    "@types/chrome": "^0.3.9",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^4.6.7"
+  },
+  "private": true
+}

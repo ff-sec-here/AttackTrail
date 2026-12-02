@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>One actuator, two ways to own the cloud</title>
+<meta property="og:site_name" content="Example Security Blog"></head><body>
+<article><h1>One actuator, two ways to own the cloud</h1>
+<p>A fictional write-up used to test AttackTrail's branching graphs: one foothold, two independent escalation paths.</p>
+<h2>The exposed debug endpoint</h2>
+<p>The target's staging API left a Spring Boot actuator endpoint open to the internet. The /actuator/env route accepted POST requests without authentication.</p>
+<p>We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive.</p>
+<h2>Getting code execution</h2>
+<p>By setting a crafted spring.cloud.bootstrap.location property and refreshing the context, we made the service load a remote YAML file, which gave us code execution as the app user inside the container.</p>
+<p>We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive.</p>
+<h2>Path one: dumping cloud credentials</h2>
+<p>From the container we queried the instance metadata service. IMDSv1 was still enabled, so a single GET returned temporary AWS credentials for the node's IAM role.</p>
+<p>We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive.</p>
+<h2>Using the IAM role</h2>
+<p>The role had s3:GetObject on every bucket in the account. We listed the buckets and found nightly database backups containing customer records.</p>
+<p>We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive.</p>
+<h2>Path two: pivoting inside the cluster</h2>
+<p>Separately, the pod's service account token was mounted at the default path. The token was bound to a ClusterRole that could create pods in any namespace.</p>
+<p>We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive.</p>
+<h2>Privileged pod to node</h2>
+<p>We created a privileged pod with hostPID and the host filesystem mounted, which gave us root on the Kubernetes node and access to every other workload's secrets.</p>
+<p>We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive.</p>
+<h2>Impact</h2>
+<p>Either path alone was critical: one leaked customer backups, the other gave full control of the production cluster.</p>
+<p>We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive. We confirmed each step in a lab replica first and kept all payloads non-destructive.</p></article></body></html>
