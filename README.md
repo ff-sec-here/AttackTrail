@@ -6,7 +6,7 @@ I got the idea while reading [Depi's research on backdooring Codex](https://depi
 
 Shoutout to Lupin and Depi Security. All design credit goes to them.
 
-Uploading attacktrail-demo.mp4…
+https://github.com/user-attachments/assets/c41ae921-e9e0-4a5a-aa51-0d3cfe8ef01f
 
 ## What it does
 
