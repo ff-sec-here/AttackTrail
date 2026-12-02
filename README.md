@@ -6,7 +6,7 @@ I got the idea while reading [Depi's research on backdooring Codex](https://depi
 
 Shoutout to Lupin and Depi Security. All design credit goes to them.
 
-![AttackTrail showing the attack graph over a write-up](store/screenshot-1-on-page.png)
+https://github.com/user-attachments/assets/6e5b393a-874a-4124-81d0-14dcad302e6d
 
 ## What it does
 
